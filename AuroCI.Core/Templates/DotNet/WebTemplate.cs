@@ -41,7 +41,7 @@ jobs:
       run: dotnet build --configuration Release --no-restore
 
     - name: Run Tests
-      run: dotnet test --no-build --verbosity normal
+      run: dotnet test --no-build -c Release --verbosity normal
 
     - name: Publish Web App
       run: dotnet publish -c Release -o ./publish

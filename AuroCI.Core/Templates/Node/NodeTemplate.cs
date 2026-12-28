@@ -24,6 +24,16 @@ public class NodeTemplate : BaseTemplate
 
     protected override string GetYamlContent(string projectName)
     {
+        // Next.js builds into the hidden ".next" folder, which upload-artifact skips by default.
+        var artifactInputs = _type == NodeProjectType.Next
+            ? """
+              path: |
+                        .next
+                        !.next/cache
+                      include-hidden-files: true
+              """
+            : "path: ./dist";
+
         return $"""
                 name: {projectName} Node.js CI/CD
 
@@ -59,7 +69,7 @@ public class NodeTemplate : BaseTemplate
                       uses: actions/upload-artifact@v4
                       with:
                         name: {projectName}-build
-                        path: ./dist
+                        {artifactInputs}
                 """;
     }
 }

@@ -10,9 +10,9 @@ public class RustWeb : BaseTemplate
 name: {projectName} Rust Web CI
 on:
     push:  
-        branches: [ """"main"""" ]
+        branches: [ ""main"" ]
     pull_request:
-        branches: [ """"main"""" ]
+        branches: [ ""main"" ]
 
 jobs: 
     build:
@@ -45,5 +45,6 @@ jobs:
           uses: actions/upload-artifact@v4
           with:
             name: {projectName}-linux-web
+            path: target/release/{projectName}
 ";
 }
