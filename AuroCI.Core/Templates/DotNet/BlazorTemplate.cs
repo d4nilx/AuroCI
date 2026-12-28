@@ -38,7 +38,7 @@ jobs:
       run: dotnet build --no-restore -c Release
       
     - name: Run Tests
-      run: dotnet test --no-build --verbosity normal
+      run: dotnet test --no-build -c Release --verbosity normal
 
     - name: Publish App
       run: dotnet publish -c Release -o ./publish
@@ -47,6 +47,7 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: blazor-app-${{{{ matrix.os }}}}
+        path: ./publish
 ";
   }
 }

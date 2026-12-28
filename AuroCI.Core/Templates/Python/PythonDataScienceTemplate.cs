@@ -29,10 +29,12 @@ jobs:
         cache: 'pip'
 
     - name: Install dependencies
-      run: pip install -r requirements.txt
+      run: pip install -r requirements.txt pytest
 
     - name: Run tests
-      run: pytest
+      # Exit code 5 means that no tests were found, so it does not fail the job.
+      shell: bash
+      run: pytest || [ $? -eq 5 ]
 
     # It's not full YAML for Python Data Science because Data Science projects can vary widely in structure and requirements. You may need to customize this template further based on your specific project needs.
 ";

@@ -39,7 +39,7 @@ jobs:
       run: dotnet build --no-restore -c Release
 
     - name: Run Tests
-      run: dotnet test --no-build --verbosity normal
+      run: dotnet test --no-build -c Release --verbosity normal
 
     - name: Pack NuGet Package
       if: matrix.os == 'ubuntu-latest'
@@ -49,7 +49,7 @@ jobs:
       if: matrix.os == 'ubuntu-latest'
       uses: actions/upload-artifact@v4
       with:
-        name: {{projectName}}-nuget-package
+        name: {projectName}-nuget-package
         path: ./artifacts";
     }
 }

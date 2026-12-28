@@ -4,7 +4,7 @@ namespace AuroCI.Core.Templates.Rust;
 
 public class ClassTemplate : BaseTemplate
 {
-    public override string Name => "rust-console-app";
+    public override string Name => "rust-cicd.yml";
 
     protected override string GetYamlContent(string projectName) => $@"
 name: {projectName} Rust Console App CI

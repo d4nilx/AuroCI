@@ -9,9 +9,9 @@ public class RustCli : BaseTemplate
     protected override string GetYamlContent(string projectName) => $@"name: {projectName} Rust CLI CI
 on:
   push:
-    branches: [ """"main"""" ]
+    branches: [ ""main"" ]
   pull_request:
-    branches: [ """"main"""" ]
+    branches: [ ""main"" ]
 
 permissions:
   contents: read
@@ -71,6 +71,10 @@ jobs:
   audit:
     name: Security Audit
     runs-on: ubuntu-latest
+    # audit-check reports advisories through the Checks API
+    permissions:
+      contents: read
+      checks: write
     steps:
       - uses: actions/checkout@v4
       - name: Cargo Audit
